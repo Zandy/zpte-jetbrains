@@ -135,6 +135,14 @@ IDE 侧按版本自动启用可用子集，未覆盖版本能力静默降级（T
    运行时统一为商业 IDE（本表即 IDEA Ultimate 实测）；
 3. server 路径自动探测在子项目布局下未命中——探测扩展为向上两级。
 
+**Plugin Verifier 二进制兼容性校验（verifyPlugin）通过**：覆盖 IU-241 / 242 / 243 /
+251 / 252 / 253 / 261 七个版本，失败级别内零问题。校验过程中发现并修复了一个真实
+兼容性问题（`PluginId` 在 241 为 Java 类、252+ 为 Kotlin object，直接引用其
+Companion 会在旧版本触发 NoSuchFieldError——已改为不依赖该 API 的实现）。
+报告中残留两类非失败级提示，属已知局限：`com.intellij.modules.lsp` 为产品级模块，
+verifier 的 bundled-plugins 搜索位置不覆盖（运行时已如上实测正常）；LSP API 官方
+标注 `@ApiStatus.Experimental`（业界 LSP 插件普遍如此，251+ 版本已不再提示）。
+
 已知边界：编辑器内的**交互体验**（补全弹窗手感、诊断实时性、悬停排版）无法在
 自动化中评估，属 JetBrains LSP client 标准行为；本插件的 LSP 链路（进程拉起、
 握手、配置下发）已如上实测。
