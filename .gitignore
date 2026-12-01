@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ Platform Gradle Plugin 的沙箱与缓存（IDE 下载、平台解包）
+.intellijPlatform/
+
+# IDE 工程文件（仓库以文本文件维护，不收 IDE 本体配置）
+.idea/
+*.iml
+
+# runIde 沙箱项目内由 IDE 自动生成的工程文件
+sandbox-project/.idea/
+
+# 系统/临时产物
+.DS_Store
+*.log

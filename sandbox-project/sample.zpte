@@ -1,0 +1,18 @@
+<!--{* ZPTE 模板样例：用于 runIde 沙箱自检（fileType 识别 + LSP 拉起） *}-->
+<!DOCTYPE html>
+<html>
+<head><title>{$title}</title></head>
+<body>
+<!--{if $user is not empty}-->
+  <ul>
+  <!--{loop $user.items as $item}-->
+    <li>{$item.name|escape}（{$item.count}）</li>
+  <!--{/loop}-->
+  </ul>
+<!--{else}-->
+  <p>暂无数据</p>
+<!--{/if}-->
+
+<!--{include "partials/footer.htm"}-->
+</body>
+</html>
