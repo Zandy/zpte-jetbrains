@@ -11,9 +11,9 @@ import java.nio.file.StandardCopyOption
  * 向 TextMate 插件提供 ZPTE 语法 bundle。
  *
  * bundle 资源打包在插件 JAR 内（resources/textmate/zpte/），而 TextMate 引擎
- * 需要真实文件系统路径（[TextMateBundleProvider.PluginBundle.path]），因此这里
- * 首次调用时把资源解包到 IDE system 目录下的缓存目录（随插件版本隔离，
- * 升级后自动重拷，避免旧语法残留）。
+ * 需要真实文件系统路径（[TextMateBundleProvider.PluginBundle.path]），因此
+ * 每次调用都把资源解包覆盖到 IDE system 目录下的固定缓存目录（bundle 仅数 KB，
+ * 覆盖拷贝开销可忽略；同时天然规避插件升级后的旧语法残留问题）。
  *
  * bundle 为 VSCode 扩展形态：package.json（languages + grammars 声明）+
  * syntaxes/zpte.tmLanguage.json（scopeName: text.html.zpte）。
@@ -31,22 +31,18 @@ class ZpteBundleProvider : TextMateBundleProvider {
   }
 
   /**
-   * 把 JAR 内的 bundle 资源解包到磁盘缓存目录。
-   * 目录结构：`<idea.system.path>/zpte-jetbrains-textmate/<pluginVersion>/zpte/`。
+   * 把 JAR 内的 bundle 资源解包覆盖到磁盘缓存目录：
+   * `<idea.system.path>/zpte-jetbrains-textmate/zpte/`。
    */
   private fun ensureBundleOnDisk(): Path? {
     return try {
-      val version = ZptePlugin.version()
-      val bundleDir = Path.of(PathManager.getSystemPath())
-        .resolve(SYSTEM_DIR_NAME).resolve(version).resolve(BUNDLE_NAME)
+      val bundleDir = Path.of(PathManager.getSystemPath()).resolve(SYSTEM_DIR_NAME).resolve(BUNDLE_NAME)
       for (resource in BUNDLE_RESOURCES) {
         val target = bundleDir.resolve(resource)
-        if (!Files.isRegularFile(target)) {
-          val input = javaClass.classLoader.getResourceAsStream("$RESOURCE_ROOT/$resource")
-            ?: return null // 资源缺失（打包异常）：整体放弃，交给调用方记录告警
-          Files.createDirectories(target.parent)
-          input.use { stream -> Files.copy(stream, target, StandardCopyOption.REPLACE_EXISTING) }
-        }
+        val input = javaClass.classLoader.getResourceAsStream("$RESOURCE_ROOT/$resource")
+          ?: return null // 资源缺失（打包异常）：整体放弃，交给调用方记录告警
+        Files.createDirectories(target.parent)
+        input.use { stream -> Files.copy(stream, target, StandardCopyOption.REPLACE_EXISTING) }
       }
       bundleDir
     } catch (e: Exception) {

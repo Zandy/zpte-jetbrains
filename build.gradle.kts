@@ -49,8 +49,11 @@ intellijPlatform {
     name = "ZPTE"
     version = project.version.toString()
     description = """
-      ZPTE 模板语言支持：TextMate 语法高亮 + LSP 语义能力（诊断 / 补全 / 悬停 / 跳转 / 大纲 / 折叠）。
-      语义能力由独立的 zpte-language-server 供给（PHP stdIO JSON-RPC），本插件是 JetBrains 平台的 LSP 桥。
+      ZPTE template language support for JetBrains IDEs. TextMate-based syntax highlighting works out of the box,
+      while semantic features (diagnostics, completion, hover, go-to-definition, outline, folding) are provided by
+      the standalone zpte-language-server through the built-in LSP client (2023.2+). Single backend, zero drift
+      across IDEs. ZPTE 模板语言支持：TextMate 高亮开箱即用，诊断 / 补全 / 悬停 / 跳转 / 大纲 / 折叠等
+      语义能力由独立的 zpte-language-server 经内置 LSP client 接入——单后端，全 IDE 零漂移。
     """.trimIndent()
     changeNotes = """
       0.1.0：首个版本——ZPTE 文件类型（.zpte / .zpte.htm）、TextMate 高亮、
