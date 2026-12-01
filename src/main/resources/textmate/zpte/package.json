@@ -1,0 +1,23 @@
+{
+  "name": "zpte",
+  "displayName": "ZPTE TextMate bundle",
+  "description": "ZPTE 模板语言的 TextMate 语法（供 JetBrains TextMate 插件加载）",
+  "version": "0.1.0",
+  "publisher": "zandy",
+  "contributes": {
+    "languages": [
+      {
+        "id": "zpte",
+        "aliases": ["ZPTE", "zpte"],
+        "extensions": [".zpte", ".zpte.htm"]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "zpte",
+        "scopeName": "text.html.zpte",
+        "path": "./syntaxes/zpte.tmLanguage.json"
+      }
+    ]
+  }
+}
