@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.zandy"
-version = "0.1.1"
+version = "0.1.2"
 
 // Platform 2.x 要求 Java 21 toolchain（foojay resolver 自动供给）
 kotlin {
@@ -56,6 +56,8 @@ intellijPlatform {
       语义能力由独立的 zpte-language-server 经内置 LSP client 接入——单后端，全 IDE 零漂移。
     """.trimIndent()
     changeNotes = """
+      0.1.2：恢复 HTML 基础语法高亮——根语法 include 改为内置 HTML TextMate
+      语法的真实 scope 名 text.html.basic（原 text.html 不存在，整段 include 失效）。
       0.1.1：修复 TextMate 高亮不生效——语法 plist 补 fileTypes（matcher 来源）、
       指令名正则改为 Joni 兼容形态、scope 改用跨主题有色的标准族名。
       0.1.0：首个版本——ZPTE 文件类型（.zpte / .zpte.htm）、TextMate 高亮、
