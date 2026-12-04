@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.zandy"
-version = "0.1.3"
+version = "0.1.4"
 
 // Platform 2.x 要求 Java 21 toolchain（foojay resolver 自动供给）
 kotlin {
@@ -56,6 +56,8 @@ intellijPlatform {
       语义能力由独立的 zpte-language-server 经内置 LSP client 接入——单后端，全 IDE 零漂移。
     """.trimIndent()
     changeNotes = """
+      0.1.4：指令围栏并入逻辑冷色（整块 <!--{...}--> 成为清晰的逻辑块），
+      注释围栏统一为灰；指令关键字补 as / with。
       0.1.3：高亮观感分层——指令/运算符改用冷色（与暖金 HTML 标签分开），
       指令围栏 <!--{ / }--> 降为正文色，消除与 HTML 注释的视觉纠缠。
       0.1.2：恢复 HTML 基础语法高亮——根语法 include 改为内置 HTML TextMate
