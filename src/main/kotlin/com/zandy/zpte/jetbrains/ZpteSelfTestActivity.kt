@@ -40,6 +40,15 @@ class ZpteSelfTestActivity : ProjectActivity {
       ZptePlugin.LOG.info(
         "自检：已打开 ${virtualFile.path}（fileType=${virtualFile.fileType.name}，编辑器就绪=${opened.isNotEmpty()}）"
       )
+      // TextMate 关联真值（诊断）：descriptor 非空 = bundle fileTypes 已匹配该文件
+      val tm = try {
+        org.jetbrains.plugins.textmate.TextMateService.getInstance()
+          .getLanguageDescriptorByFileName(virtualFile.name)
+      } catch (t: Throwable) {
+        ZptePlugin.LOG.warn("自检：TextMateService 不可用 " + t.message)
+        null
+      }
+      ZptePlugin.LOG.info("自检：TextMate descriptor = " + tm)
     }
   }
 }
