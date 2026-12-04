@@ -72,16 +72,16 @@ class ZpteTextMateBundleTest : BasePlatformTestCase() {
     assertFalse("不得 include 不存在的 text.html", text.contains("<string>text.html</string>"))
 
     val colorableScopes = listOf(
-      "keyword", "string", "comment", "constant", "constant.numeric",
-      "constant.character.escape", "entity.name.tag", "entity.name.function", "meta.tag",
+      "string", "comment", "constant", "constant.numeric",
+      "constant.character.escape", "entity.name.function", "meta.tag", "punctuation",
     )
     for (scope in colorableScopes) {
       assertTrue("语法应使用有主题颜色的 scope: $scope", text.contains("<string>$scope</string>"))
     }
 
     val plainTextScopes = listOf(
-      "variable", "keyword.operator", "punctuation.definition.tag",
-      "entity.other.attribute-name", "support.function",
+      "variable", "keyword", "keyword.operator", "punctuation.definition.tag",
+      "entity.other.attribute-name", "support.function", "entity.name.tag",
     )
     for (scope in plainTextScopes) {
       assertFalse("scope $scope 在默认方案下与正文同色，禁止使用", text.contains("<string>$scope</string>"))
