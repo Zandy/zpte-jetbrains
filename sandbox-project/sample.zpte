@@ -1,7 +1,10 @@
 <!--{* ZPTE 模板样例：用于 runIde 沙箱自检（fileType 识别 + LSP 拉起） *}-->
 <!DOCTYPE html>
 <html>
-<head><title>{$title}</title></head>
+<head>
+  <meta charset="utf-8">
+  <title>{$title}</title>
+</head>
 <body>
 <!--{if $user is not empty}-->
   <ul>
@@ -10,7 +13,7 @@
   <!--{/loop}-->
   </ul>
 <!--{else}-->
-  <p>暂无数据</p>
+  <p class="empty">暂无数据</p>
 <!--{/if}-->
 
 <!--{include "partials/footer.htm" cache=3600}-->

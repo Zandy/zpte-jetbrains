@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2
+
+- 恢复 HTML 基础语法高亮：根模式的 `include: text.html` 改为 `text.html.basic`
+  （JetBrains 内置 html TextMate bundle 的真实 scopeName；`text.html` 不存在，
+  include 静默失效，导致修复 ZPTE 高亮后 HTML 部分反而全灰）。
+  标签名 / 属性名 / 属性值 / 标签标点 / DOCTYPE / 注释重新着色。
+
 ## 0.1.1
 
 - 修复 TextMate 高亮在真实 IDE 中从未生效（LSP/文件类型正常、唯独无颜色），三处根因：

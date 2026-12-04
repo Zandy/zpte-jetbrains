@@ -66,6 +66,10 @@ class ZpteTextMateBundleTest : BasePlatformTestCase() {
       .readText()
     assertFalse("scope 名不得带 .zpte 后缀", text.contains("<string>keyword.zpte</string>"))
     assertFalse("指令名正则不得使用变长 lookbehind", text.contains("(?<=^|"))
+    // HTML 基础语法：必须引用内置 html bundle 的真实 scopeName，
+    // 写 "text.html" 不存在，include 会静默失效 → HTML 部分全灰
+    assertTrue("根模式应 include text.html.basic", text.contains("<string>text.html.basic</string>"))
+    assertFalse("不得 include 不存在的 text.html", text.contains("<string>text.html</string>"))
 
     val colorableScopes = listOf(
       "keyword", "string", "comment", "constant", "constant.numeric",
