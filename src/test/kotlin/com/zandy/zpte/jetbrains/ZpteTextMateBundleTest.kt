@@ -83,4 +83,15 @@ class ZpteTextMateBundleTest : BasePlatformTestCase() {
       assertFalse("scope $scope 在默认方案下与正文同色，禁止使用", text.contains("<string>$scope</string>"))
     }
   }
+
+  /** 双扩展名（.zpte / .zpte.htm）都必须能命中语言描述符，否则文件不会被 TextMate 接管。 */
+  fun testBundleProvidesLanguageDescriptorForBothExtensions() {
+    val service = TextMateService.getInstance()
+    for (name in listOf("template_tests_demo.htm.zpte", "page.zpte.htm")) {
+      assertNotNull(
+        "fileTypes 未匹配 $name——TextMate 服务找不到语言描述符",
+        service.getLanguageDescriptorByFileName(name),
+      )
+    }
+  }
 }

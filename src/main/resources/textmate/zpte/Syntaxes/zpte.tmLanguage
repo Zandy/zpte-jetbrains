@@ -5,6 +5,7 @@
 	<key>fileTypes</key>
 	<array>
 		<string>zpte</string>
+		<string>zpte.htm</string>
 	</array>
 	<key>name</key>
 	<string>ZPTE</string>
