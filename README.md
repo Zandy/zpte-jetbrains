@@ -33,7 +33,7 @@ stdIO JSON-RPC Language Server），本插件是 JetBrains 平台的 **LSP 桥**
 | 逻辑定界符左/右 | `<!--{` / `}-->` | 下发给 server 的 `zpte.delimiters.logicLeft/logicRight` |
 | 输出定界符左/右 | `{` / `}` | 下发给 server 的 `zpte.delimiters.varLeft/varRight` |
 
-initializationOptions 契约（与 zpte-language-server 0.3.0 `src/Handlers.php` 严格对齐）：
+initializationOptions 契约（与 zpte-language-server 0.3.1 `src/Handlers.php` 严格对齐）：
 
 ```json
 {"zpte": {"tplDir": "...", "enginePath": "...",
