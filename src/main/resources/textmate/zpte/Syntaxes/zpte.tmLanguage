@@ -67,7 +67,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation</string>
+					<string>comment</string>
 				</dict>
 			</dict>
 			<key>comment</key>
@@ -79,7 +79,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation</string>
+					<string>comment</string>
 				</dict>
 			</dict>
 			<key>name</key>
@@ -94,7 +94,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation</string>
+					<string>constant.numeric</string>
 				</dict>
 			</dict>
 			<key>comment</key>
@@ -108,7 +108,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation</string>
+					<string>constant.numeric</string>
 				</dict>
 			</dict>
 			<key>patterns</key>
@@ -127,7 +127,7 @@
 					<key>comment</key>
 					<string>指令名（含闭合 /if、else 形态 loop-else 等）</string>
 					<key>match</key>
-					<string>(?&lt;![\w-])/?(?:if|elseif|else|loop|loop-else|foreach|foreach-else|for|switch|case|default|break-case|break-default|literal|autoescape|trans|set|php|template|include|include_once|extends|block|parent|cache|when|end-when)(?![\w-])</string>
+					<string>(?&lt;![\w-])/?(?:if|elseif|else|loop|loop-else|foreach|foreach-else|for|switch|case|default|break-case|break-default|literal|autoescape|trans|set|php|template|include|include_once|extends|block|parent|cache|when|end-when|as|with)(?![\w-])</string>
 					<key>name</key>
 					<string>constant.numeric</string>
 				</dict>

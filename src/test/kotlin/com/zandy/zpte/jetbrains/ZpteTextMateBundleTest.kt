@@ -70,6 +70,8 @@ class ZpteTextMateBundleTest : BasePlatformTestCase() {
     // 写 "text.html" 不存在，include 会静默失效 → HTML 部分全灰
     assertTrue("根模式应 include text.html.basic", text.contains("<string>text.html.basic</string>"))
     assertFalse("不得 include 不存在的 text.html", text.contains("<string>text.html</string>"))
+    // 指令关键字表：loop ... as ...、template ... with {...} 必须覆盖
+    assertTrue("指令关键字应含 as/with", text.contains("|as|with)"))
 
     val colorableScopes = listOf(
       "string", "comment", "constant", "constant.numeric",
