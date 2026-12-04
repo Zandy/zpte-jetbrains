@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.zandy"
-version = "0.1.4"
+version = "0.1.0"
 
 // Platform 2.x 要求 Java 21 toolchain（foojay resolver 自动供给）
 kotlin {
@@ -56,16 +56,8 @@ intellijPlatform {
       语义能力由独立的 zpte-language-server 经内置 LSP client 接入——单后端，全 IDE 零漂移。
     """.trimIndent()
     changeNotes = """
-      0.1.4：指令围栏并入逻辑冷色（整块 <!--{...}--> 成为清晰的逻辑块），
-      注释围栏统一为灰；指令关键字补 as / with。
-      0.1.3：高亮观感分层——指令/运算符改用冷色（与暖金 HTML 标签分开），
-      指令围栏 <!--{ / }--> 降为正文色，消除与 HTML 注释的视觉纠缠。
-      0.1.2：恢复 HTML 基础语法高亮——根语法 include 改为内置 HTML TextMate
-      语法的真实 scope 名 text.html.basic（原 text.html 不存在，整段 include 失效）。
-      0.1.1：修复 TextMate 高亮不生效——语法 plist 补 fileTypes（matcher 来源）、
-      指令名正则改为 Joni 兼容形态、scope 改用跨主题有色的标准族名。
-      0.1.0：首个版本——ZPTE 文件类型（.zpte / .zpte.htm）、TextMate 高亮、
-      基于 LSP API 的 zpte-language-server 接入与设置页。
+      0.1.0：首个版本——ZPTE 文件类型（.zpte / .zpte.htm）、TextMate 语法高亮
+      （含 HTML 基础语法）、基于 LSP API 的 zpte-language-server 接入与设置页。
     """.trimIndent()
 
     ideaVersion {
