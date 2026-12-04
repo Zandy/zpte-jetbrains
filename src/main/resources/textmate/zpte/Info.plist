@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>ZPTE</string>
+  <key>scopeName</key>
+  <string>text.html.zpte</string>
+  <key>uuid</key>
+  <string>7C2F0F3A-9A1B-4E52-B6D3-2F4C1A8E5D91</string>
+  <key>fileTypes</key>
+  <array>
+    <dict>
+      <key>name</key>
+      <string>ZPTE</string>
+      <key>scopeName</key>
+      <string>text.html.zpte</string>
+      <key>extensions</key>
+      <array>
+        <string>zpte</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>
