@@ -23,6 +23,7 @@ class ZpteBundleProvider : TextMateBundleProvider {
 
   override fun getBundles(): List<PluginBundle> {
     val bundleDir = ensureBundleOnDisk()
+    ZptePlugin.LOG.info("[诊断] getBundles 被调用：bundleDir=" + bundleDir)
     return if (bundleDir != null) {
       listOf(PluginBundle(BUNDLE_NAME, bundleDir))
     } else {
