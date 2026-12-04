@@ -33,7 +33,7 @@ stdIO JSON-RPC Language Server），本插件是 JetBrains 平台的 **LSP 桥**
 | 逻辑定界符左/右 | `<!--{` / `}-->` | 下发给 server 的 `zpte.delimiters.logicLeft/logicRight` |
 | 输出定界符左/右 | `{` / `}` | 下发给 server 的 `zpte.delimiters.varLeft/varRight` |
 
-initializationOptions 契约（与 zpte-language-server 0.2.0 `src/Handlers.php` 严格对齐）：
+initializationOptions 契约（与 zpte-language-server 0.3.0 `src/Handlers.php` 严格对齐）：
 
 ```json
 {"zpte": {"tplDir": "...", "enginePath": "...",
@@ -116,13 +116,13 @@ IDE 侧按版本自动启用可用子集，未覆盖版本能力静默降级（T
 
 | 验证项 | 证据（idea.log） | 结果 |
 | --- | --- | --- |
-| 插件加载 | `PluginMainDescriptor(name=ZPTE, id=com.zandy.zpte.jetbrains, version=0.1.4, ...)` | ✅ |
+| 插件加载 | `PluginMainDescriptor(name=ZPTE, id=com.zandy.zpte.jetbrains, version=0.1.0, ...)` | ✅ |
 | 文件类型注册 + TextMate 接管 | `自检：已打开 .../sample.zpte（fileType=textmate，编辑器就绪=true）`——`ZpteFileType implements TextMateBackedFileType` 被 TextMate 引擎按 `text.html.zpte` 语法接管，即高亮链路生效 | ✅ |
 | LSP server 拉起 | `ZpteLspServerDescriptor@sandbox-project: starting LSP server: php [.../zpte-language-server/bin/zpte-lsp]`（server 路径自动探测命中） | ✅ |
 | 进程真实启动 | `STDERR: [17:50:46] 客户端已就绪（initialized）`（zpte-language-server 进程 banner 经 IDE 捕获） | ✅ |
 | initialize 握手完成 | `LSP server initialized in 0.245s, name = zpte-language-server, version = 0.2.0`（initializationOptions 下发、能力声明完成、进入 Running 状态） | ✅ |
 | HTML 基础语法着色 | `entity.name.tag.html=#d5b778`（标签名）、`string.quoted.double.html=#6aab73`（属性值）、`entity.other.attribute-name.html=#bababa`（属性名）——`include: text.html.basic` 命中内置 HTML bundle | ✅ |
-| ZPTE 语法高亮真实着色 | `token 总数=142 \| scope→前景色={constant.numeric=#2aacb8（指令/围栏/运算符）, constant=#c77dbb（变量）, entity.name.tag.html=#d5b778（HTML 标签）, string=#6aab73, entity.name.function=#56a8f5（过滤器）, punctuation=#bcbec4（输出花括号）, comment=#7a7e85}`，并输出编辑器离屏渲染 PNG 自证 | ✅ |
+| ZPTE 语法高亮真实着色 | `token 总数=149 \| scope→前景色={constant.numeric=#2aacb8（指令/围栏/运算符）, constant=#c77dbb（变量）, entity.name.tag.html=#d5b778（HTML 标签）, string=#6aab73, entity.name.function=#56a8f5（过滤器）, punctuation=#bcbec4（输出花括号）, comment=#7a7e85}`，并输出编辑器离屏渲染 PNG 自证 | ✅ |
 
 实测方式（可复现）：`./gradlew runIde` 会向 IDE 进程注入 `-Dzpte.jetbrains.selftest=1`
 与自检文件路径，并把沙箱项目目录作为启动参数传入；插件内的 `ZpteSelfTestActivity`
