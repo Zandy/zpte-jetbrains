@@ -64,10 +64,10 @@ ZPTE 的 IDE 支持以 **LSP 为中心**：
 
 本插件自身只做两件事：
 
-1. **语言注册 + TextMate 高亮兜底**：`ZpteFileType`（`.zpte` / `.zpte.htm`）实现
-   `TextMateBackedFileType` 标记接口，配合 `com.intellij.textmate.bundleProvider`
-   提供的 bundle（VSCode 形态：`package.json` + `syntaxes/zpte.tmLanguage.json`，
-   复制自 zpte-vscode），编辑器高亮开箱即用；
+1. **语言注册 + TextMate 高亮**：`ZpteFileType`（`.zpte` / `.zpte.htm`）实现
+   `TextMateBackedFileType` 标记接口，bundle 以 TM 规范形态随插件分发
+   （`info.plist` + `Syntaxes/zpte.tmLanguage`）；语法与 zpte-vscode 同源维护，
+   JetBrains 侧做 matcher/fileTypes、HTML 基础语法 include 与配色适配；
 2. **JetBrains 的 LSP 桥**：实现 `com.intellij.platform.lsp.serverSupportProvider`
    扩展点（`LspServerSupportProvider.fileOpened` → `ensureServerStarted`），按设置
    拉起 `php <zpte-lsp>` 并下发 initializationOptions。
