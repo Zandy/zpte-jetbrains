@@ -94,7 +94,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>entity.name.tag</string>
+					<string>punctuation</string>
 				</dict>
 			</dict>
 			<key>comment</key>
@@ -108,7 +108,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>entity.name.tag</string>
+					<string>punctuation</string>
 				</dict>
 			</dict>
 			<key>patterns</key>
@@ -129,7 +129,7 @@
 					<key>match</key>
 					<string>(?&lt;![\w-])/?(?:if|elseif|else|loop|loop-else|foreach|foreach-else|for|switch|case|default|break-case|break-default|literal|autoescape|trans|set|php|template|include|include_once|extends|block|parent|cache|when|end-when)(?![\w-])</string>
 					<key>name</key>
-					<string>keyword</string>
+					<string>constant.numeric</string>
 				</dict>
 				<dict>
 					<key>comment</key>
@@ -137,7 +137,7 @@
 					<key>match</key>
 					<string>\bis\s+(?:not\s+)?(?:empty|null|array|object|int|string|bool|float|numeric|callable|scalar)\b</string>
 					<key>name</key>
-					<string>keyword</string>
+					<string>constant.numeric</string>
 				</dict>
 				<dict>
 					<key>comment</key>
@@ -145,7 +145,7 @@
 					<key>match</key>
 					<string>\b(?:and|or|not)\b|&amp;&amp;|\|\|</string>
 					<key>name</key>
-					<string>keyword</string>
+					<string>constant.numeric</string>
 				</dict>
 				<dict>
 					<key>comment</key>
@@ -257,7 +257,7 @@
 					<key>match</key>
 					<string>\b(?:echo|date|LANG)\b</string>
 					<key>name</key>
-					<string>keyword</string>
+					<string>constant.numeric</string>
 				</dict>
 			</array>
 		</dict>
