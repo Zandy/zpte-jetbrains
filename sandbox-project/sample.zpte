@@ -13,6 +13,6 @@
   <p>暂无数据</p>
 <!--{/if}-->
 
-<!--{include "partials/footer.htm"}-->
+<!--{include "partials/footer.htm" cache=3600}-->
 </body>
 </html>

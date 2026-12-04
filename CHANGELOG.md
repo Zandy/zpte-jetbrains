@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.1
+
+- 修复 TextMate 高亮在真实 IDE 中从未生效（LSP/文件类型正常、唯独无颜色），三处根因：
+  - 语法 plist 缺 `fileTypes`：JetBrains 的 matcher 只读语法文件自身的 fileTypes，
+    bundle `info.plist` 的 fileTypes 不被读取 → matcher 为空 → 无语言描述符；
+  - 指令名正则使用 `(?<=^|\s)` 变长 lookbehind：Joni/Oniguruma 不支持，规则静默失配；
+  - scope 名映射到默认配色方案下等于正文色的色键（variable / keyword.operator /
+    punctuation.definition.tag 等）→ 分词正常但视觉全灰。
+- 配色改用跨明/暗主题均有颜色的标准 scope：keyword / string / constant /
+  constant.numeric / constant.character.escape / comment / entity.name.tag /
+  entity.name.function / meta.tag。
+- 回归护栏：单测锁定 scope 白名单与 Joni 兼容正则；沙箱自检增加离屏渲染截图
+  （`-Dzpte.jetbrains.selftest=1`），可直接查看着色像素。
+
 ## 0.1.0
 
 - ZPTE 文件类型注册：`.zpte` / `.zpte.htm`

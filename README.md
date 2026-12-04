@@ -116,11 +116,12 @@ IDE 侧按版本自动启用可用子集，未覆盖版本能力静默降级（T
 
 | 验证项 | 证据（idea.log） | 结果 |
 | --- | --- | --- |
-| 插件加载 | `PluginMainDescriptor(name=ZPTE, id=com.zandy.zpte.jetbrains, version=0.1.0, ...)` | ✅ |
+| 插件加载 | `PluginMainDescriptor(name=ZPTE, id=com.zandy.zpte.jetbrains, version=0.1.1, ...)` | ✅ |
 | 文件类型注册 + TextMate 接管 | `自检：已打开 .../sample.zpte（fileType=textmate，编辑器就绪=true）`——`ZpteFileType implements TextMateBackedFileType` 被 TextMate 引擎按 `text.html.zpte` 语法接管，即高亮链路生效 | ✅ |
 | LSP server 拉起 | `ZpteLspServerDescriptor@sandbox-project: starting LSP server: php [.../zpte-language-server/bin/zpte-lsp]`（server 路径自动探测命中） | ✅ |
 | 进程真实启动 | `STDERR: [17:50:46] 客户端已就绪（initialized）`（zpte-language-server 进程 banner 经 IDE 捕获） | ✅ |
 | initialize 握手完成 | `LSP server initialized in 0.245s, name = zpte-language-server, version = 0.2.0`（initializationOptions 下发、能力声明完成、进入 Running 状态） | ✅ |
+| 语法高亮真实着色 | `token 总数=71 \| scope→前景色={keyword=#cf8e6d, constant=#c77dbb, entity.name.tag=#d5b778, string=#6aab73, entity.name.function=#56a8f5, constant.numeric=#2aacb8, comment=#7a7e85}`，并输出编辑器离屏渲染 PNG 自证 | ✅ |
 
 实测方式（可复现）：`./gradlew runIde` 会向 IDE 进程注入 `-Dzpte.jetbrains.selftest=1`
 与自检文件路径，并把沙箱项目目录作为启动参数传入；插件内的 `ZpteSelfTestActivity`

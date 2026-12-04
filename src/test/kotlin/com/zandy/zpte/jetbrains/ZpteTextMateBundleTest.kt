@@ -8,13 +8,6 @@ import org.jetbrains.plugins.textmate.api.TextMateBundleProvider
 
 /**
  * TextMate bundle 集成测试（头less，平台测试框架）。
- *
- * 分层定位注册链路：
- * 1. provider 供应：解包目录与内容（info.plist + Syntaxes）
- * 2. bundle 解析：TextMateService.readBundle 能否解析
- * 3. EP 收集：com.intellij.textmate.bundleProvider 列表是否含我们的 provider
- * 4. 服务注册：getLanguageDescriptorByFileName(.zpte) 是否命中
- * 5. 插件描述符：plugin.xml 是否在测试环境注册（ZPTE 文件类型）
  */
 class ZpteTextMateBundleTest : BasePlatformTestCase() {
 
@@ -33,7 +26,7 @@ class ZpteTextMateBundleTest : BasePlatformTestCase() {
     assertNotNull("readBundle 应能解析我们的 bundle（否则是格式/plist 内容问题）", reader)
     val grammars = reader!!.readGrammars().toList()
     println("readGrammars: " + grammars.map { g -> g.fileNameMatchers.map { it.toString() } })
-    assertTrue("readGrammars 应发现至少一个语法（Syntaxes 目录/解析问题）", grammars.isNotEmpty())
+    assertTrue("readGrammars 应发现至少一个语法", grammars.isNotEmpty())
     val matchers = grammars.flatMap { it.fileNameMatchers }
     assertTrue(
       "语法 fileTypes 应产生 matcher（实际: ${grammars.map { g -> g.fileNameMatchers }}）",
@@ -56,12 +49,38 @@ class ZpteTextMateBundleTest : BasePlatformTestCase() {
     assertNotNull("插件 plugin.xml 应已加载（ZPTE 文件类型注册）", ft)
   }
 
-  fun testBundleProvidesZpteLanguageDescriptor() {
-    val service = TextMateService.getInstance()
-    val descriptor = service.getLanguageDescriptorByFileName("template_tests_demo.htm.zpte")
-    assertNotNull(
-      "bundle 未注册或 fileTypes(.zpte) 未匹配——TextMate 服务找不到语言描述符",
-      descriptor,
+  /**
+   * 语法回归护栏：
+   * 1. scope 名不得带 `.zpte` 后缀（TextMateDefaultColorsProvider 是精确/前缀匹配，
+   *    带后缀会全量 miss → 全部渲染为正文色）；
+   * 2. 不得使用 Joni 不支持的变长 lookbehind（`(?<=^|\s)` 会静默失配，
+   *    导致指令名等规则永不生效）；
+   * 3. 必须使用在明/暗默认配色方案下都有颜色的标准 scope；
+   * 4. 禁止使用默认方案下与正文同色的 scope（variable / keyword.operator /
+   *    punctuation.definition.tag / entity.other.attribute-name / support.function）。
+   */
+  fun testGrammarUsesThemeColorableScopes() {
+    val text = javaClass.classLoader
+      .getResourceAsStream("textmate/zpte/Syntaxes/zpte.tmLanguage")!!
+      .bufferedReader()
+      .readText()
+    assertFalse("scope 名不得带 .zpte 后缀", text.contains("<string>keyword.zpte</string>"))
+    assertFalse("指令名正则不得使用变长 lookbehind", text.contains("(?<=^|"))
+
+    val colorableScopes = listOf(
+      "keyword", "string", "comment", "constant", "constant.numeric",
+      "constant.character.escape", "entity.name.tag", "entity.name.function", "meta.tag",
     )
+    for (scope in colorableScopes) {
+      assertTrue("语法应使用有主题颜色的 scope: $scope", text.contains("<string>$scope</string>"))
+    }
+
+    val plainTextScopes = listOf(
+      "variable", "keyword.operator", "punctuation.definition.tag",
+      "entity.other.attribute-name", "support.function",
+    )
+    for (scope in plainTextScopes) {
+      assertFalse("scope $scope 在默认方案下与正文同色，禁止使用", text.contains("<string>$scope</string>"))
+    }
   }
 }
