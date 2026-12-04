@@ -16,14 +16,14 @@ import java.util.Comparator
  * 每次调用都把资源解包覆盖到 IDE system 目录下的固定缓存目录（bundle 仅数 KB，
  * 覆盖拷贝开销可忽略；同时天然规避插件升级后的旧语法残留问题）。
  *
- * bundle 为 VSCode 扩展形态：package.json（languages + grammars 声明）+
- * syntaxes/zpte.tmLanguage.json（scopeName: text.html.zpte）。
+ * bundle 为 TM 规范形态：info.plist（fileTypes/scopeName 声明）+
+ * Syntaxes/zpte.tmLanguage（XML plist 语法，scopeName: text.html.zpte）。
  */
 class ZpteBundleProvider : TextMateBundleProvider {
 
   override fun getBundles(): List<PluginBundle> {
     val bundleDir = ensureBundleOnDisk()
-    ZptePlugin.LOG.info("[诊断] getBundles 被调用：bundleDir=" + bundleDir)
+    ZptePlugin.LOG.debug("TextMate bundle 目录：" + bundleDir)
     return if (bundleDir != null) {
       listOf(PluginBundle(BUNDLE_NAME, bundleDir))
     } else {

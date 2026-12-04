@@ -27,7 +27,7 @@ LSP client（2023.2+）接入——单后端、全 IDE 零漂移。
               fieldName="INSTANCE"
               extensions="zpte;zpte.htm"/>
 
-    <!-- TextMate bundle（VSCode 形态：package.json + syntaxes/zpte.tmLanguage.json） -->
+    <!-- TextMate bundle（TM 规范形态：info.plist + Syntaxes/zpte.tmLanguage） -->
     <textmate.bundleProvider implementation="com.zandy.zpte.jetbrains.ZpteBundleProvider"/>
 
     <!-- LSP server 接入（zpte-language-server） -->

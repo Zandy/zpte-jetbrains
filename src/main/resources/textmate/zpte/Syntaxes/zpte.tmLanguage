@@ -18,7 +18,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.definition.comment.begin.zpte</string>
+					<string>punctuation</string>
 				</dict>
 			</dict>
 			<key>comment</key>
@@ -30,11 +30,11 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.definition.comment.end.zpte</string>
+					<string>punctuation</string>
 				</dict>
 			</dict>
 			<key>name</key>
-			<string>comment.block.zpte-fence</string>
+			<string>comment</string>
 			<key>patterns</key>
 			<array/>
 		</dict>
@@ -66,7 +66,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.definition.comment.begin.zpte</string>
+					<string>punctuation</string>
 				</dict>
 			</dict>
 			<key>comment</key>
@@ -78,11 +78,11 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.definition.comment.end.zpte</string>
+					<string>punctuation</string>
 				</dict>
 			</dict>
 			<key>name</key>
-			<string>comment.block.zpte</string>
+			<string>comment</string>
 		</dict>
 		<key>zpte-directive</key>
 		<dict>
@@ -93,7 +93,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.definition.tag.begin.zpte</string>
+					<string>entity.name.tag</string>
 				</dict>
 			</dict>
 			<key>comment</key>
@@ -107,7 +107,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.definition.tag.end.zpte</string>
+					<string>entity.name.tag</string>
 				</dict>
 			</dict>
 			<key>patterns</key>
@@ -126,9 +126,9 @@
 					<key>comment</key>
 					<string>指令名（含闭合 /if、else 形态 loop-else 等）</string>
 					<key>match</key>
-					<string>(?&lt;=^|\s)/?(?:if|elseif|else|loop|loop-else|foreach|foreach-else|for|switch|case|default|break-case|break-default|literal|autoescape|trans|set|php|template|include|include_once|extends|block|parent|cache|when|end-when)(?=\s|$)</string>
+					<string>(?&lt;![\w-])/?(?:if|elseif|else|loop|loop-else|foreach|foreach-else|for|switch|case|default|break-case|break-default|literal|autoescape|trans|set|php|template|include|include_once|extends|block|parent|cache|when|end-when)(?![\w-])</string>
 					<key>name</key>
-					<string>keyword.control.zpte</string>
+					<string>keyword</string>
 				</dict>
 				<dict>
 					<key>comment</key>
@@ -136,7 +136,7 @@
 					<key>match</key>
 					<string>\bis\s+(?:not\s+)?(?:empty|null|array|object|int|string|bool|float|numeric|callable|scalar)\b</string>
 					<key>name</key>
-					<string>keyword.operator.word.zpte</string>
+					<string>keyword</string>
 				</dict>
 				<dict>
 					<key>comment</key>
@@ -144,7 +144,7 @@
 					<key>match</key>
 					<string>\b(?:and|or|not)\b|&amp;&amp;|\|\|</string>
 					<key>name</key>
-					<string>keyword.operator.logical.zpte</string>
+					<string>keyword</string>
 				</dict>
 				<dict>
 					<key>comment</key>
@@ -152,7 +152,7 @@
 					<key>match</key>
 					<string>\$[a-zA-Z_][a-zA-Z0-9_]*(?:\[[^\]]*\])?</string>
 					<key>name</key>
-					<string>variable.other.zpte</string>
+					<string>constant</string>
 				</dict>
 				<dict>
 					<key>begin</key>
@@ -162,14 +162,14 @@
 					<key>end</key>
 					<string>"</string>
 					<key>name</key>
-					<string>string.quoted.double.zpte</string>
+					<string>string</string>
 					<key>patterns</key>
 					<array>
 						<dict>
 							<key>match</key>
 							<string>\\.</string>
 							<key>name</key>
-							<string>constant.character.escape.zpte</string>
+							<string>constant.character.escape</string>
 						</dict>
 					</array>
 				</dict>
@@ -181,14 +181,14 @@
 					<key>end</key>
 					<string>'</string>
 					<key>name</key>
-					<string>string.quoted.single.zpte</string>
+					<string>string</string>
 					<key>patterns</key>
 					<array>
 						<dict>
 							<key>match</key>
 							<string>\\.</string>
 							<key>name</key>
-							<string>constant.character.escape.zpte</string>
+							<string>constant.character.escape</string>
 						</dict>
 					</array>
 				</dict>
@@ -198,7 +198,7 @@
 					<key>match</key>
 					<string>\b\d+(?:\.\d+)?\b</string>
 					<key>name</key>
-					<string>constant.numeric.zpte</string>
+					<string>constant.numeric</string>
 				</dict>
 				<dict>
 					<key>comment</key>
@@ -206,7 +206,7 @@
 					<key>match</key>
 					<string>\b[a-zA-Z_][a-zA-Z0-9_-]*(?=\s*=)</string>
 					<key>name</key>
-					<string>entity.other.attribute-name.zpte</string>
+					<string>meta.tag</string>
 				</dict>
 			</array>
 		</dict>
@@ -219,7 +219,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.definition.variable.begin.zpte</string>
+					<string>punctuation</string>
 				</dict>
 			</dict>
 			<key>comment</key>
@@ -233,7 +233,7 @@
 				<key>0</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.definition.variable.end.zpte</string>
+					<string>punctuation</string>
 				</dict>
 			</dict>
 			<key>patterns</key>
@@ -248,7 +248,7 @@
 					<key>match</key>
 					<string>\|[a-zA-Z_][a-zA-Z0-9_]*</string>
 					<key>name</key>
-					<string>entity.name.function.zpte</string>
+					<string>entity.name.function</string>
 				</dict>
 				<dict>
 					<key>comment</key>
@@ -256,7 +256,7 @@
 					<key>match</key>
 					<string>\b(?:echo|date|LANG)\b</string>
 					<key>name</key>
-					<string>support.function.zpte</string>
+					<string>keyword</string>
 				</dict>
 			</array>
 		</dict>
