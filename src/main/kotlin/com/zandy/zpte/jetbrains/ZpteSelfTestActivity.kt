@@ -26,12 +26,16 @@ class ZpteSelfTestActivity : ProjectActivity {
       return
     }
     val path = System.getProperty("zpte.jetbrains.selftest.file") ?: return
+    // VFS 刷新是慢操作——必须离开 EDT（否则 SlowOperations 告警；自检仅
+    // runIde 生效，但保持日志干净利于证据审计）
+    val virtualFile = withContext(Dispatchers.IO) {
+      LocalFileSystem.getInstance().refreshAndFindFileByPath(path)
+    }
+    if (virtualFile == null) {
+      ZptePlugin.LOG.warn("自检：找不到目标文件 $path")
+      return
+    }
     withContext(Dispatchers.EDT) {
-      val virtualFile = LocalFileSystem.getInstance().refreshAndFindFileByPath(path)
-      if (virtualFile == null) {
-        ZptePlugin.LOG.warn("自检：找不到目标文件 $path")
-        return@withContext
-      }
       val opened = FileEditorManager.getInstance(project).openFile(virtualFile, true)
       ZptePlugin.LOG.info(
         "自检：已打开 ${virtualFile.path}（fileType=${virtualFile.fileType.name}，编辑器就绪=${opened.isNotEmpty()}）"
