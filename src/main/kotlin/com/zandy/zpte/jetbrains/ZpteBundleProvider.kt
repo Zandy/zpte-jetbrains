@@ -65,7 +65,7 @@ class ZpteBundleProvider : TextMateBundleProvider {
      * Info.plist（fileTypes/scopeName 声明）+ Syntaxes 目录下的 .tmLanguage
      * 语法（XML plist；JetBrains TextMate 引擎不识别 VSCode 的 package.json 形态） */
     val BUNDLE_RESOURCES = listOf(
-      "Info.plist",
+      "info.plist",
       "Syntaxes/zpte.tmLanguage",
     )
 
