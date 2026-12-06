@@ -127,7 +127,7 @@
 					<key>comment</key>
 					<string>指令名（含闭合 /if、else 形态 loop-else 等）</string>
 					<key>match</key>
-					<string>(?&lt;![\w-])/?(?:if|elseif|else|loop|loop-else|foreach|foreach-else|for|switch|case|default|break-case|break-default|literal|autoescape|trans|set|php|template|include|include_once|extends|block|parent|cache|when|end-when|as|with)(?![\w-])</string>
+					<string>(?&lt;![\w-])/?(?:if|elseif|else|loop|loop-else|foreach|foreach-else|for|for-else|switch|case|default|break-case|break-default|break|continue|literal|autoescape|trans|set|php|template|include|include_once|extends|block|parent|cache|when|end-when|as|with|component|slot|embed|debug-bar|macro|call|date-format|custom-loop|debug-info|seo_meta|seo_og|seo_jsonld)(?![\w-])</string>
 					<key>name</key>
 					<string>constant.numeric</string>
 				</dict>
@@ -214,7 +214,7 @@
 		<key>zpte-output</key>
 		<dict>
 			<key>begin</key>
-			<string>\{(?![a-z-]+\s*:)(?=[\$A-Za-z_])</string>
+			<string>\{(?![a-z-]+\s*:)(?=[\$A-Za-z_|])</string>
 			<key>beginCaptures</key>
 			<dict>
 				<key>0</key>
@@ -242,6 +242,30 @@
 				<dict>
 					<key>include</key>
 					<string>#zpte-directive-body</string>
+				</dict>
+				<dict>
+					<key>comment</key>
+					<string>ICU 复数/选择关键字（v1.19 plural/select 块）</string>
+					<key>match</key>
+					<string>\b(?:plural|select)\b</string>
+					<key>name</key>
+					<string>constant.numeric</string>
+				</dict>
+				<dict>
+					<key>comment</key>
+					<string>ICU # 占位符（count 替换，v1.19）</string>
+					<key>match</key>
+					<string>#</string>
+					<key>name</key>
+					<string>constant.numeric</string>
+				</dict>
+				<dict>
+					<key>comment</key>
+					<string>字符串字面量（echo/函数参数引号串）</string>
+					<key>match</key>
+					<string>"[^"]*"|'[^']*'</string>
+					<key>name</key>
+					<string>string</string>
 				</dict>
 				<dict>
 					<key>comment</key>
