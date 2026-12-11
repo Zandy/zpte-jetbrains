@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.zandy"
-version = "0.1.0"
+version = "0.2.0"
 
 // Platform 2.x 要求 Java 21 toolchain（foojay resolver 自动供给）
 kotlin {
