@@ -32,7 +32,7 @@ English | [中文](#zpte-jetbrains中文版)
 | Logic delimiter left/right | `<!--{` / `}-->` | Sent to the server as `zpte.delimiters.logicLeft/logicRight` |
 | Output delimiter left/right | `{` / `}` | Sent to the server as `zpte.delimiters.varLeft/varRight` |
 
-initializationOptions contract (strictly aligned with zpte-language-server 0.5.0 `src/Handlers.php`):
+initializationOptions contract (strictly aligned with zpte-language-server 0.6.1 `src/Handlers.php`):
 
 ```json
 {"zpte": {"tplDir": "...", "enginePath": "...",
@@ -78,7 +78,7 @@ repo; IDE clients see zero drift.
 
 | Capability | IDE version required | Notes |
 | --- | --- | --- |
-| Diagnostics (error/warning highlights + quick fixes) | 2023.2+ | server `publishDiagnostics` push (ZTE100–ZTE107) |
+| Diagnostics (error/warning highlights + quick fixes) | 2023.2+ | server `publishDiagnostics` push (ZPTE1xx: ZPTE100–ZPTE107 / ZPTE110) |
 | Code completion | 2023.2+ | Directives / filters / is tests |
 | Go to definition | 2023.2+ | include / extends / template paths |
 | Hover documentation | 2023.3+ | Directives / filters / is tests (bilingual Chinese-English) |
@@ -108,13 +108,15 @@ coverage degrade silently (TextMate highlighting is always available).
 ```
 
 Requirements: JDK 17+ (Gradle daemon) + JDK 21 toolchain (auto-downloaded for compilation via the
-foojay resolver). For networks in mainland China: point the Gradle distribution at a mirror
-(`gradle-wrapper.properties` is already configured with the Tencent Cloud mirror).
+foojay resolver). If the Gradle distribution service is unreachable: a mirror is already
+configured in `gradle-wrapper.properties`.
 
 ## Runtime verification (sandbox-tested)
 
 **Verified live in an IntelliJ IDEA Ultimate 2025.2.2 sandbox** (`./gradlew runIde`, not merely
 compile-time verification). Full evidence chain (verbatim excerpts from `idea.log`):
+
+> Captured during the 0.1.0 / 0.3.0 era; the initializationOptions contract remains forward-compatible with later server versions.
 
 | Verification item | Evidence (idea.log) | Result |
 | --- | --- | --- |
@@ -122,7 +124,7 @@ compile-time verification). Full evidence chain (verbatim excerpts from `idea.lo
 | File type registered + TextMate takeover | `自检：已打开 .../sample.zpte（fileType=textmate，编辑器就绪=true）` — `ZpteFileType implements TextMateBackedFileType` is taken over by the TextMate engine under the `text.html.zpte` grammar, i.e. the highlight chain is active | ✅ |
 | LSP server launched | `ZpteLspServerDescriptor@sandbox-project: starting LSP server: php [.../zpte-language-server/bin/zpte-lsp]` (server path auto-detection hit) | ✅ |
 | Process actually started | `STDERR: [17:50:46] 客户端已就绪（initialized）` (the zpte-language-server process banner captured by the IDE) | ✅ |
-| initialize handshake complete | `LSP server initialized in 0.245s, name = zpte-language-server, version = 0.2.0` (initializationOptions delivered, capability declaration complete, Running state entered) | ✅ |
+| initialize handshake complete | `LSP server initialized in 0.202s, name = zpte-language-server, version = 0.3.0` (initializationOptions delivered, capability declaration complete, Running state entered) | ✅ |
 | HTML base syntax coloring | `entity.name.tag.html=#d5b778` (tag names), `string.quoted.double.html=#6aab73` (attribute values), `entity.other.attribute-name.html=#bababa` (attribute names) — `include: text.html.basic` matched the built-in HTML bundle | ✅ |
 | ZPTE syntax highlighting actually coloring | `token 总数=149 \| scope→前景色={constant.numeric=#2aacb8（指令/围栏/运算符）, constant=#c77dbb（变量）, entity.name.tag.html=#d5b778（HTML 标签）, string=#6aab73, entity.name.function=#56a8f5（过滤器）, punctuation=#bcbec4（输出花括号）, comment=#7a7e85}` (directive/fence/operator, variable, HTML tag, filter, output braces), with an offscreen-rendered editor PNG emitted as self-proof | ✅ |
 
@@ -208,7 +210,7 @@ stdIO JSON-RPC Language Server），本插件是 JetBrains 平台的 **LSP 桥**
 | 逻辑定界符左/右 | `<!--{` / `}-->` | 下发给 server 的 `zpte.delimiters.logicLeft/logicRight` |
 | 输出定界符左/右 | `{` / `}` | 下发给 server 的 `zpte.delimiters.varLeft/varRight` |
 
-initializationOptions 契约（与 zpte-language-server 0.5.0 `src/Handlers.php` 严格对齐）：
+initializationOptions 契约（与 zpte-language-server 0.6.1 `src/Handlers.php` 严格对齐）：
 
 ```json
 {"zpte": {"tplDir": "...", "enginePath": "...",
@@ -253,7 +255,7 @@ ZPTE 的 IDE 支持以 **LSP 为中心**：
 
 | 能力 | IDE 版本要求 | 说明 |
 | --- | --- | --- |
-| 诊断（错误/警告高亮 + 快速修复） | 2023.2+ | server `publishDiagnostics` 推送（ZTE100–ZTE107） |
+| 诊断（错误/警告高亮 + 快速修复） | 2023.2+ | server `publishDiagnostics` 推送（ZPTE1xx：ZPTE100–ZPTE107 / ZPTE110） |
 | 代码补全 | 2023.2+ | 指令 / 过滤器 / is 测试 |
 | 跳转定义 | 2023.2+ | include / extends / template 路径 |
 | 悬停文档 | 2023.3+ | 指令 / 过滤器 / is 测试（中英双语） |
@@ -282,12 +284,14 @@ IDE 侧按版本自动启用可用子集，未覆盖版本能力静默降级（T
 ```
 
 要求：JDK 17+（Gradle daemon）+ JDK 21 toolchain（foojay resolver 自动下载供给编译）。
-网络受限环境建议：Gradle 发行版走镜像（`gradle-wrapper.properties` 已配置镜像源）。
+无法直连 Gradle 分发服务时：可使用镜像（`gradle-wrapper.properties` 已配置）。
 
 ## 运行时验证（沙箱实测）
 
 **已在 IntelliJ IDEA Ultimate 2025.2.2 沙箱实测通过**（`./gradlew runIde`，非仅编译期验证）。
 完整证据链（`idea.log` 原文摘录）：
+
+> 证据采集于 0.1.0 / 0.3.0 时期；initializationOptions 契约在后续 server 版本保持前向兼容。
 
 | 验证项 | 证据（idea.log） | 结果 |
 | --- | --- | --- |
@@ -295,7 +299,7 @@ IDE 侧按版本自动启用可用子集，未覆盖版本能力静默降级（T
 | 文件类型注册 + TextMate 接管 | `自检：已打开 .../sample.zpte（fileType=textmate，编辑器就绪=true）`——`ZpteFileType implements TextMateBackedFileType` 被 TextMate 引擎按 `text.html.zpte` 语法接管，即高亮链路生效 | ✅ |
 | LSP server 拉起 | `ZpteLspServerDescriptor@sandbox-project: starting LSP server: php [.../zpte-language-server/bin/zpte-lsp]`（server 路径自动探测命中） | ✅ |
 | 进程真实启动 | `STDERR: [17:50:46] 客户端已就绪（initialized）`（zpte-language-server 进程 banner 经 IDE 捕获） | ✅ |
-| initialize 握手完成 | `LSP server initialized in 0.245s, name = zpte-language-server, version = 0.2.0`（initializationOptions 下发、能力声明完成、进入 Running 状态） | ✅ |
+| initialize 握手完成 | `LSP server initialized in 0.202s, name = zpte-language-server, version = 0.3.0`（initializationOptions 下发、能力声明完成、进入 Running 状态） | ✅ |
 | HTML 基础语法着色 | `entity.name.tag.html=#d5b778`（标签名）、`string.quoted.double.html=#6aab73`（属性值）、`entity.other.attribute-name.html=#bababa`（属性名）——`include: text.html.basic` 命中内置 HTML bundle | ✅ |
 | ZPTE 语法高亮真实着色 | `token 总数=149 \| scope→前景色={constant.numeric=#2aacb8（指令/围栏/运算符）, constant=#c77dbb（变量）, entity.name.tag.html=#d5b778（HTML 标签）, string=#6aab73, entity.name.function=#56a8f5（过滤器）, punctuation=#bcbec4（输出花括号）, comment=#7a7e85}`，并输出编辑器离屏渲染 PNG 自证 | ✅ |
 

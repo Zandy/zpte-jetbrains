@@ -63,7 +63,7 @@ class ZpteBundleProvider : TextMateBundleProvider {
     const val RESOURCE_ROOT = "textmate/zpte"
 
     /** bundle 内资源清单（相对 [RESOURCE_ROOT]）——TM bundle 规范形态：
-     * Info.plist（fileTypes/scopeName 声明）+ Syntaxes 目录下的 .tmLanguage
+     * info.plist（fileTypes/scopeName 声明）+ Syntaxes 目录下的 .tmLanguage
      * 语法（XML plist；JetBrains TextMate 引擎不识别 VSCode 的 package.json 形态） */
     val BUNDLE_RESOURCES = listOf(
       "info.plist",

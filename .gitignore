@@ -15,3 +15,6 @@ sandbox-project/.idea/
 # 系统/临时产物
 .DS_Store
 *.log
+
+# Kotlin 编译会话缓存
+.kotlin/
