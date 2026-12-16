@@ -76,14 +76,18 @@ class ZpteTextMateBundleTest : BasePlatformTestCase() {
     // 引擎 v1.21.2 组件 props 契约：props 属于指令关键字
     assertTrue("指令关键字应含 props", text.contains("|props|"))
     // 引擎 v1.22.0 组件流式延迟交付：裸 defer（等同 defer="append"）应按属性键着色，
-    // 且使用严格边界避免误染 $row.defer / data-defer
+    // 且使用严格边界避免误染 $row.defer / data-defer；两项必须属于同一条属性键规则。
+    val attributeKeyPattern = Regex(
+      """<key>comment</key>\s*<string>属性键[^<]*</string>\s*<key>match</key>\s*<string>([^<]+)</string>""",
+    ).find(text)?.groupValues?.get(1)
+    assertNotNull("应定位到属性键 match 规则", attributeKeyPattern)
     assertTrue(
       "属性规则应支持裸 defer（defer 后接空白、}--> 或行尾）",
-      text.contains("defer(?=\\s|\\}--&gt;|$)"),
+      attributeKeyPattern!!.contains("defer(?=\\s|\\}--&gt;|$)"),
     )
     assertTrue(
       "裸 defer 规则应有严格左边界（不误染变量成员与 data- 前缀）",
-      text.contains("(?&lt;![A-Za-z0-9_$.-])"),
+      attributeKeyPattern.contains("(?&lt;![A-Za-z0-9_$.-])"),
     )
 
     val colorableScopes = listOf(
