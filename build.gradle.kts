@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.zandy"
-version = "0.2.0"
+version = "0.2.1"
 
 // Platform 2.x 要求 Java 21 toolchain（foojay resolver 自动供给）
 kotlin {
@@ -56,12 +56,15 @@ intellijPlatform {
       语义能力由独立的 zpte-language-server 经内置 LSP client 接入——单后端，全 IDE 零漂移。
     """.trimIndent()
     changeNotes = """
+      0.2.1：指令关键字补 props，属性规则支持裸 defer（严格边界，不误染
+      ${'$'}row.defer / data-defer）；修正沙箱示例（模板包含改用合法 template 指令，
+      补齐 partials/footer.htm 页脚）；README 修正 runIde 沙箱为 IntelliJ IDEA
+      Ultimate 并说明测试范围含平台集成测试；KDoc 资源路径对齐 Syntaxes/zpte.tmLanguage。
       0.2.0：TextMate bundle 转为 TM 规范形态（info.plist + Syntaxes/zpte.tmLanguage），
-      修复语法高亮此前未生效的根因；语义分层配色；语法面对齐引擎 v1.22（指令枚举含
-      props、component/slot/embed，组件 cache/defer 属性与裸 defer，as/with、ICU 复数/选择块）；
-      Markdown 代码栅栏展示上下文零高亮；LSP initializationOptions 契约同步
-      zpte-language-server 0.6.1；适用于 IntelliJ IDEA Ultimate 等内置 LSP client 的
-      商业 IDE（2024.1+）。
+      修复语法高亮此前未生效的根因；语义分层配色；语法面对齐引擎 v1.19（指令枚举含
+      component/slot/embed，as/with、ICU 复数/选择块）；Markdown 代码栅栏展示上下文零高亮；
+      LSP initializationOptions 契约同步 zpte-language-server 0.6.1；适用于 IntelliJ IDEA
+      Ultimate 等内置 LSP client 的商业 IDE（2024.1+）。
       0.1.0：首个版本——ZPTE 文件类型（.zpte / .zpte.htm）、TextMate 语法高亮
       （含 HTML 基础语法）、基于 LSP API 的 zpte-language-server 接入与设置页。
     """.trimIndent()
