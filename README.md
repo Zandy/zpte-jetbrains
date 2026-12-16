@@ -102,14 +102,20 @@ coverage degrade silently (TextMate highlighting is always available).
 
 ```bash
 ./gradlew buildPlugin   # produces build/distributions/*.zip
-./gradlew runIde        # launches an IDEA Community sandbox to test the plugin live
-./gradlew test          # pure-logic unit tests (initializationOptions / server path probing)
+./gradlew runIde        # launches an IntelliJ IDEA Ultimate 2025.2.2 sandbox to test the plugin live
+./gradlew test          # unit + IntelliJ Platform integration tests (initializationOptions / server path
+                        # probing + TextMate bundle provider/readBundle/fileType/grammar/language descriptors)
 ./gradlew verifyPlugin  # Plugin Verifier compatibility check (downloads IDEs, slower)
 ```
 
 Requirements: JDK 17+ (Gradle daemon) + JDK 21 toolchain (auto-downloaded for compilation via the
 foojay resolver). If the Gradle distribution service is unreachable: a mirror is already
 configured in `gradle-wrapper.properties`.
+
+`test` covers both pure-logic unit tests and `BasePlatformTestCase` integration tests running on the
+IntelliJ IDEA Ultimate 2025.2.2 platform test runtime (TextMate bundle unpacking, `readBundle` parsing,
+bundle provider extension point, ZPTE file type, grammar scope guards and both-extension language
+descriptors); live LSP process interaction is not part of `test` and is verified via the `runIde` sandbox.
 
 ## Runtime verification (sandbox-tested)
 
@@ -278,13 +284,19 @@ IDE 侧按版本自动启用可用子集，未覆盖版本能力静默降级（T
 
 ```bash
 ./gradlew buildPlugin   # 产出 build/distributions/*.zip
-./gradlew runIde        # 启动 IDEA Community 沙箱实测插件
-./gradlew test          # 纯逻辑单测（initializationOptions / server 路径探测）
+./gradlew runIde        # 启动 IntelliJ IDEA Ultimate 2025.2.2 沙箱实测插件
+./gradlew test          # 单测 + IntelliJ 平台集成测试（initializationOptions / server 路径探测，
+                        # 以及 TextMate bundle provider/readBundle/文件类型/语法作用域/语言描述符）
 ./gradlew verifyPlugin  # Plugin Verifier 兼容性校验（需下载 IDE，较慢）
 ```
 
 要求：JDK 17+（Gradle daemon）+ JDK 21 toolchain（foojay resolver 自动下载供给编译）。
 无法直连 Gradle 分发服务时：可使用镜像（`gradle-wrapper.properties` 已配置）。
+
+`test` 同时包含纯逻辑单测与基于 `BasePlatformTestCase` 的 IntelliJ 平台集成测试（运行于
+IntelliJ IDEA Ultimate 2025.2.2 平台测试运行时）：除 initializationOptions / server 路径探测外，
+还验证 TextMate bundle 解包、`readBundle` 解析、bundle provider 扩展点、ZPTE 文件类型、
+语法 scope 护栏与双扩展名语言描述符；LSP 真实进程交互不在 `test` 范围内，由 `runIde` 沙箱实测。
 
 ## 运行时验证（沙箱实测）
 

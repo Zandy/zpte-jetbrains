@@ -14,6 +14,11 @@
 - LSP initializationOptions 契约随 server 0.3.1 → 0.5.0 演进（设置四键；
   pullDiagnostics 为 server 侧可选能力，本插件暂未下发）；文档口径同步至 0.6.1
 - 插件图标、自检 Activity EDT 修复、README 双语单文件化
+- 对齐引擎 v1.22.0 语法面：指令关键字补 `props`，属性规则支持裸 `defer`
+  （严格边界，不误染 `$row.defer` / `data-defer`）；沙箱示例改用合法
+  `template` 指令（`include` 仅用于 PHP 文件）；README 修正 `runIde` 沙箱为
+  IntelliJ IDEA Ultimate 并说明测试范围含平台集成测试；`changeNotes` 补
+  0.2.0 说明；KDoc 资源路径对齐 `Syntaxes/zpte.tmLanguage`
 - 0.1.1–0.1.4 为未对外单发的内部迭代，改动随 0.2.0 首次对外交付
 
 ## 0.1.0

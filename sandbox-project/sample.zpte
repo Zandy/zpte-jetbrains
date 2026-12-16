@@ -18,6 +18,6 @@
 
 <!-- 范德萨范德萨 -->
 
-<!--{include "partials/footer.htm" cache=3600}-->
+<!--{template "partials/footer.htm"}-->
 </body>
 </html>
