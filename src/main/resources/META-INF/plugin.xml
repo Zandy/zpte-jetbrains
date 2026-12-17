@@ -20,12 +20,15 @@ LSP client（2023.2+）接入——单后端、全 IDE 零漂移。
 
   <extensions defaultExtensionNs="com.intellij">
     <!-- ZPTE 文件类型：.zpte / .zpte.htm。
-         实现 TextMateBackedFileType 标记后，TextMate 引擎按 bundle 语法接管高亮 -->
+         实现 TextMateBackedFileType 标记后，TextMate 引擎按 bundle 语法接管高亮。
+         注意：复合后缀 .zpte.htm 必须走 patterns（WildcardFileNameMatcher），
+         若写进 extensions 只按末级 .htm 查表，会被内置 HtmlFileType 抢占导致指令高亮失效 -->
     <fileType name="ZPTE"
               language="zpte"
               implementationClass="com.zandy.zpte.jetbrains.ZpteFileType"
               fieldName="INSTANCE"
-              extensions="zpte;zpte.htm"/>
+              extensions="zpte"
+              patterns="*.zpte.htm"/>
 
     <!-- TextMate bundle（TM 规范形态：info.plist + Syntaxes/zpte.tmLanguage） -->
     <textmate.bundleProvider implementation="com.zandy.zpte.jetbrains.ZpteBundleProvider"/>

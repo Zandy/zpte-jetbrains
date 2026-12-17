@@ -28,7 +28,11 @@ class ZpteFileType private constructor() : LanguageFileType(ZpteLanguage.INSTANC
     @JvmField
     val INSTANCE = ZpteFileType()
 
-    /** 判断文件是否属于 ZPTE（.zpte 或 .zpte.htm 后缀，大小写不敏感） */
+    /**
+     * 判断文件是否属于 ZPTE（.zpte 或 .zpte.htm 后缀，大小写不敏感）。
+     * 注意：此处供 LSP 判定使用；IDE 高亮关联在 plugin.xml 中用 patterns="*.zpte.htm"，
+     * 平台通配符按惯例大小写敏感（同内置 Flow *.js.flow）。
+     */
     @JvmStatic
     fun isZpteFile(file: VirtualFile): Boolean {
       val name = file.name

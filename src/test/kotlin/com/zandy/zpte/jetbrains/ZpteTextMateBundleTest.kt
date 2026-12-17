@@ -107,14 +107,66 @@ class ZpteTextMateBundleTest : BasePlatformTestCase() {
     }
   }
 
-  /** 双扩展名（.zpte / .zpte.htm）都必须能命中语言描述符，否则文件不会被 TextMate 接管。 */
+  /** 双扩展名（.zpte / .zpte.htm）都必须命中 ZPTE 文件类型与 text.html.zpte 描述符。 */
   fun testBundleProvidesLanguageDescriptorForBothExtensions() {
     val service = TextMateService.getInstance()
-    for (name in listOf("template_tests_demo.htm.zpte", "page.zpte.htm")) {
-      assertNotNull(
-        "fileTypes 未匹配 $name——TextMate 服务找不到语言描述符",
-        service.getLanguageDescriptorByFileName(name),
+    val ftm = FileTypeManager.getInstance()
+    // 平台 patterns 通配符按惯例大小写敏感（同内置 Flow *.js.flow、SARIF *.sarif.json）
+    for (name in listOf("template_tests_demo.htm.zpte", "page.zpte.htm", "template_with.zpte.htm")) {
+      assertEquals(
+        "$name 必须归属 ZPTE 文件类型——若落到 HtmlFileType，TextMateFileDetector 会拒绝接管，指令被渲染成灰色 HTML 注释",
+        "ZPTE",
+        ftm.getFileTypeByFileName(name).name,
       )
+      assertEquals(
+        "$name 的 TextMate 语法必须是 text.html.zpte，而不是回退到内置 text.html.basic",
+        "text.html.zpte",
+        service.getLanguageDescriptorByFileName(name)?.scopeName?.toString(),
+      )
+    }
+  }
+
+  /** 真实编辑器高亮链路回归：.zpte.htm 中的 <!--{...}--> 必须走 TextMate 指令高亮，不得退化为 XML 注释。 */
+  fun testZpteHtmDirectiveHighlightedAsTextMateNotXmlComment() {
+    val content = "<h2>1. 传统包含</h2>\n<!--{template with_child.zpte.htm}-->\n"
+    for (name in listOf("sample.zpte", "template_with.zpte.htm")) {
+      val vf = com.intellij.testFramework.LightVirtualFile(name, content)
+      val hl = com.intellij.openapi.editor.highlighter.EditorHighlighterFactory.getInstance()
+        .createEditorHighlighter(
+          vf,
+          com.intellij.openapi.editor.colors.EditorColorsManager.getInstance().globalScheme,
+          project,
+        )
+      hl.setText(content)
+      val it = hl.createIterator(0)
+      var seenBegin = false
+      var seenKeyword = false
+      while (!it.atEnd()) {
+        val tokenText = content.substring(it.start, it.end)
+        assertFalse(
+          "$name 的指令片段 [$tokenText] 被当作 XML 注释渲染——.zpte.htm 被 HtmlFileType 抢占",
+          it.tokenType.toString().contains("XML_COMMENT"),
+        )
+        val scope = tokenScopeName(it.tokenType)
+        if (tokenText == "<!--{" || tokenText == "template") {
+          assertEquals("$name 的 [$tokenText] 应使用指令围栏/指令词 scope", "constant.numeric", scope)
+          assertNotNull("$name 的 [$tokenText] 在默认配色下应有前景色", it.textAttributes?.foregroundColor)
+          if (tokenText == "<!--{") seenBegin = true else seenKeyword = true
+        }
+        it.advance()
+      }
+      assertTrue("$name 应命中 <!--{ 指令起始 token", seenBegin)
+      assertTrue("$name 应命中 template 指令词 token", seenKeyword)
+    }
+  }
+
+  /** 反射读取 TextMate token 的 scope 名（非 TextMate token 返回 null）。 */
+  private fun tokenScopeName(tokenType: Any): String? {
+    return try {
+      val scope = tokenType.javaClass.getMethod("getScope").invoke(tokenType) ?: return null
+      scope.javaClass.getMethod("getScopeName").invoke(scope)?.toString()
+    } catch (t: Throwable) {
+      null
     }
   }
 }
