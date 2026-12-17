@@ -43,6 +43,8 @@ initializationOptions contract (strictly aligned with zpte-language-server 0.6.1
 - The four delimiter keys are always sent in full and validated key-by-key on the server side (empty strings / values containing NUL or newlines fall back to defaults);
 - Delimiters and paths are configured once at LSP `initialize` — **after changing settings you must restart the language service** (reopen the file or restart the IDE) for them to take effect; diagnostics always reflect the engine's constant configuration (a server contract boundary).
 
+Template suffix recommendation: use **`.zpte.htm`** for new templates (previewable directly as HTML in a browser, with a dedicated file type); **`.zpte`** works out of the box for pure IDE projects; plain `.htm` is kept for backward compatibility and is not taken over by the plugin (you can associate it manually in `Settings → Editor → File Types` if needed).
+
 ## Architectural position
 
 IDE support for ZPTE is **LSP-centric**:
@@ -137,7 +139,7 @@ compile-time verification). Full evidence chain (verbatim excerpts from `idea.lo
 Verification method (reproducible): `./gradlew runIde` injects `-Dzpte.jetbrains.selftest=1`
 and the self-check file path into the IDE process, and passes the sandbox project directory as a
 launch argument; the in-plugin `ZpteSelfTestActivity` (off by default, active only when that
-property exists) automatically opens `sandbox-project/sample.zpte` after the project opens,
+property exists) automatically opens `sandbox-project/sample.zpte.htm` after the project opens,
 leaving definitive evidence of fileType recognition and LSP launch in `idea.log`. Production
 installs are unaffected by this self-check.
 
@@ -228,6 +230,10 @@ initializationOptions 契约（与 zpte-language-server 0.6.1 `src/Handlers.php`
 - 定界符与路径在 LSP `initialize` 时一次性配置——**修改设置后需重启语言服务**
   （重新打开文件或重启 IDE）生效；诊断始终反映引擎常量配置（server 契约边界）。
 
+模板后缀推荐：新增模板推荐 **`.zpte.htm`**（浏览器可直接以 HTML 预览 + 专属文件类型）；
+纯 IDE 项目也可用 **`.zpte`**（全端零配置）；普通 `.htm` 保留向后兼容，插件不主动接管
+（如需可在 `Settings → Editor → File Types` 手动关联）。
+
 ## 架构定位
 
 ZPTE 的 IDE 支持以 **LSP 为中心**：
@@ -317,7 +323,7 @@ IntelliJ IDEA Ultimate 2025.2.2 平台测试运行时）：除 initializationOpt
 
 实测方式（可复现）：`./gradlew runIde` 会向 IDE 进程注入 `-Dzpte.jetbrains.selftest=1`
 与自检文件路径，并把沙箱项目目录作为启动参数传入；插件内的 `ZpteSelfTestActivity`
-（默认关闭，仅该属性存在时激活）在项目打开后自动打开 `sandbox-project/sample.zpte`，
+（默认关闭，仅该属性存在时激活）在项目打开后自动打开 `sandbox-project/sample.zpte.htm`，
 从而在 `idea.log` 中留下 fileType 识别与 LSP 拉起的确定证据。生产安装不受该自检影响。
 
 实测中发现并修复的问题（均已回归验证）：

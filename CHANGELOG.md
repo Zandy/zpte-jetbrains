@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 沙箱示例模板统一改为 `.zpte.htm` 后缀：`sandbox-project/sample.zpte.htm` 与
+  `sandbox-project/partials/footer.zpte.htm`，同步更新模板包含路径、
+  `runIde` 自检默认打开文件与 README；README 补充模板后缀推荐说明
+
 ## 0.2.1 — 2026-12-16
 
 - 对齐引擎 v1.22.0 语法面：指令关键字补 `props`，属性规则支持裸 `defer`

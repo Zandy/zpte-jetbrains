@@ -80,10 +80,10 @@ intellijPlatform {
 
 // ---------------------------------------------------------------------------
 // runIde 沙箱自检：向 IDE 进程注入系统属性，由 ZpteSelfTestActivity 在项目打开时
-// 自动打开 sample.zpte，从而在 idea.log 留下「fileType 注册 + LSP server 拉起」证据。
+// 自动打开 sample.zpte.htm，从而在 idea.log 留下「fileType 注册 + LSP server 拉起」证据。
 // 生产安装不受影响（属性默认不存在，自检直接返回）。
 // ---------------------------------------------------------------------------
-val selfTestFile = layout.projectDirectory.file("sandbox-project/sample.zpte").asFile.absolutePath
+val selfTestFile = layout.projectDirectory.file("sandbox-project/sample.zpte.htm").asFile.absolutePath
 
 tasks.runIde {
   // 启动即打开沙箱项目目录（否则 IDE 停在欢迎窗口，ProjectActivity 不会执行）
