@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.3 — 2026-12-17
+
+- 修复 `.zpte.htm` 文件中 `<!--{...}-->` 指令无 ZPTE 高亮（整段呈灰色 HTML 注释）的问题：
+  根因是 `extensions="zpte;zpte.htm"` 在平台文件类型查表中只按末级 `.htm` 命中内置
+  `HtmlFileType`，导致 `TextMateFileDetector` 拒绝接管；现改为
+  `extensions="zpte"` + `patterns="*.zpte.htm"`（通配符优先于末级后缀命中）
+- `info.plist` 扩展名补齐 `zpte.htm`，与 `Syntaxes/zpte.tmLanguage` 保持一致
+- 测试收紧：断言 `.zpte.htm` 归属 `ZPTE` 文件类型且描述符为 `text.html.zpte`，
+  新增真实 `EditorHighlighterFactory` 链路回归（指令 token 带 `constant.numeric` 前景色、
+  无 `XML_COMMENT`）
+
 ## 0.2.2 — 2026-12-17
 
 - 沙箱示例模板统一改为 `.zpte.htm` 后缀：`sandbox-project/sample.zpte.htm` 与
