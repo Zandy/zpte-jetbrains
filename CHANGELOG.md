@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 — 2026-12-17
 
 - 沙箱示例模板统一改为 `.zpte.htm` 后缀：`sandbox-project/sample.zpte.htm` 与
   `sandbox-project/partials/footer.zpte.htm`，同步更新模板包含路径、

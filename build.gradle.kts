@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.zandy"
-version = "0.2.1"
+version = "0.2.2"
 
 // Platform 2.x 要求 Java 21 toolchain（foojay resolver 自动供给）
 kotlin {
@@ -56,6 +56,8 @@ intellijPlatform {
       语义能力由独立的 zpte-language-server 经内置 LSP client 接入——单后端，全 IDE 零漂移。
     """.trimIndent()
     changeNotes = """
+      0.2.2：沙箱示例模板统一为 .zpte.htm（sample.zpte.htm 与 partials/footer.zpte.htm），
+      同步模板包含路径、runIde 自检默认打开文件与 README 后缀推荐说明。
       0.2.1：指令关键字补 props，属性规则支持裸 defer（严格边界，不误染
       ${'$'}row.defer / data-defer）；修正沙箱示例（模板包含改用合法 template 指令，
       补齐 partials/footer.htm 页脚）；README 修正 runIde 沙箱为 IntelliJ IDEA
